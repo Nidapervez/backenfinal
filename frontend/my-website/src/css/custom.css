@@ -1,0 +1,896 @@
+/**
+ * Modern Physical AI & Humanoid Robotics Textbook
+ * Custom Modern Gradient Theme
+ *
+ * Modern Design Principles:
+ * - Clean, minimalist aesthetic
+ * - Modern gradient color scheme
+ * - Contemporary typography
+ * - Smooth animations and transitions
+ * - Accessibility-focused
+ */
+
+/* Modern Theme Variables */
+:root {
+  /* Primary Gradient Palette */
+  --ifm-color-primary: #7c3aed;
+  --ifm-color-primary-dark: #6b21a8;
+  --ifm-color-primary-darker: #581c87;
+  --ifm-color-primary-darkest: #3b0764;
+  --ifm-color-primary-light: #8b5cf6;
+  --ifm-color-primary-lighter: #a78bfa;
+  --ifm-color-primary-lightest: #c4b5fd;
+
+  /* Gradient Accent Colors */
+  --gradient-purple: #7c3aed;
+  --gradient-indigo: #4f46e5;
+  --gradient-pink: #ec4899;
+  --gradient-blue: #0ea5e9;
+  --gradient-teal: #14b8a6;
+
+  /* Modern UI Elements */
+  --ifm-code-font-size: 95%;
+  --ifm-heading-font-weight: 700;
+  --ifm-font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ifm-border-radius: 12px;
+  --ifm-spacing-horizontal: 1.5rem;
+
+  /* Modern Spacing & Shadows */
+  --ifm-global-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --ifm-card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --ifm-elevation-low: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --ifm-elevation-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --ifm-elevation-high: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* Code Highlighting */
+  --docusaurus-highlighted-code-line-bg: linear-gradient(90deg, rgba(124, 58, 237, 0.1), transparent);
+
+  /* Background */
+  --ifm-background-color: #ffffff;
+  --ifm-navbar-background-color: #ffffff;
+  --ifm-background-surface-color: #f8fafc;
+
+  /* Global Layout Variables */
+  --ifm-container-width-xl: 1400px;
+  --ifm-spacing-horizontal: 1.5rem;
+  --ifm-spacing-vertical: 2rem;
+}
+
+/* Modern Dark Mode - Gradient Theme */
+[data-theme='dark'] {
+  /* Gradient Palette for Dark Mode */
+  --ifm-color-primary: #a78bfa;
+  --ifm-color-primary-dark: #8b5cf6;
+  --ifm-color-primary-darker: #7c3aed;
+  --ifm-color-primary-darkest: #6d28d9;
+  --ifm-color-primary-light: #c4b5fd;
+  --ifm-color-primary-lighter: #ddd6fe;
+  --ifm-color-primary-lightest: #ede9fe;
+
+  /* Dark Mode Backgrounds */
+  --ifm-background-color: #0f172a; /* Modern dark blue-gray */
+  --ifm-background-surface-color: #1e293b;
+  --ifm-navbar-background-color: #0f172a;
+  --ifm-footer-background-color: #0f172a;
+
+  /* Modern Dark Mode Text Colors */
+  --ifm-font-color-base: #e2e8f0;
+  --ifm-heading-color: #f1f5f9;
+  --ifm-color-content-secondary: #94a3b8;
+
+  /* Code Highlighting */
+  --docusaurus-highlighted-code-line-bg: linear-gradient(90deg, rgba(167, 139, 250, 0.1), transparent);
+
+  /* Modern Dark Mode Gradients */
+  --gradient-purple-dark: #8b5cf6;
+  --gradient-indigo-dark: #6366f1;
+  --gradient-pink-dark: #ec4899;
+}
+
+/* Global Resets & Layout */
+html, body {
+  overflow-x: hidden; /* Prevent horizontal scroll */
+  width: 100%;
+  font-family: var(--ifm-font-family-base);
+}
+
+/* Modern Background Gradients */
+.gradient-bg {
+  background: linear-gradient(135deg, var(--gradient-purple), var(--gradient-indigo));
+}
+
+.gradient-bg-secondary {
+  background: linear-gradient(135deg, var(--gradient-blue), var(--gradient-teal));
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--gradient-purple), var(--gradient-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom Utility Classes for Modern Theme */
+.highlight-purple {
+  color: var(--gradient-purple);
+  font-weight: 600;
+}
+
+.modern-border {
+  border: 2px solid var(--gradient-purple);
+  border-radius: var(--ifm-border-radius);
+  padding: 1.5rem;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--ifm-card-shadow);
+}
+
+.code-accent {
+  border-left: 4px solid var(--gradient-purple);
+  background: rgba(124, 58, 237, 0.03);
+  border-radius: 0 var(--ifm-border-radius) var(--ifm-border-radius) 0;
+}
+
+/* Modern Buttons */
+.button {
+  border-radius: var(--ifm-border-radius);
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--ifm-elevation-low);
+  border: none;
+}
+
+.button--primary {
+  background: linear-gradient(135deg, var(--gradient-purple), var(--gradient-indigo)) !important;
+  color: #ffffff !important;
+  padding: 0.75rem 1.5rem;
+}
+
+.button--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ifm-elevation-medium) !important;
+  background: linear-gradient(135deg, var(--gradient-indigo), var(--gradient-purple)) !important;
+}
+
+.button--secondary {
+  background: transparent !important;
+  border: 2px solid var(--gradient-purple) !important;
+  color: var(--gradient-purple) !important;
+  padding: 0.75rem 1.5rem;
+}
+
+.button--secondary:hover {
+  background: var(--gradient-purple) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: var(--ifm-elevation-medium) !important;
+}
+
+.button--outline {
+  background: transparent !important;
+  border: 2px solid var(--gradient-purple) !important;
+  color: var(--gradient-purple) !important;
+  padding: 0.75rem 1.5rem;
+}
+
+.button--outline:hover {
+  background: var(--gradient-purple) !important;
+  color: #ffffff !important;
+}
+
+/* Modern Navbar */
+.navbar {
+  box-shadow: var(--ifm-elevation-low);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.8) !important;
+  transition: all 0.3s ease;
+}
+
+.navbar--dark {
+  background: rgba(15, 23, 42, 0.8) !important;
+}
+
+.navbar__logo img {
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, var(--gradient-purple), var(--gradient-pink));
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(124, 58, 237, 0.2);
+}
+
+.navbar__logo img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(124, 58, 237, 0.3);
+}
+
+/* Modern Hero Section */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+  padding: 4rem 0;
+}
+
+.hero__title {
+  background: linear-gradient(90deg, var(--gradient-purple), var(--gradient-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.hero__subtitle {
+  color: #cbd5e1;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+/* Cards & Surfaces */
+.card {
+  border-radius: var(--ifm-border-radius);
+  box-shadow: var(--ifm-card-shadow);
+  border: none;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ifm-elevation-high);
+}
+
+/* Code Blocks */
+pre {
+  border-radius: var(--ifm-border-radius);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='dark'] pre {
+  background: #1e293b;
+  border: 1px solid rgba(167, 139, 250, 0.15);
+}
+
+[data-theme='dark'] code {
+  background: rgba(167, 139, 250, 0.05);
+  color: var(--gradient-teal);
+}
+
+/* Modern Links */
+a {
+  color: var(--gradient-purple);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+a:hover {
+  color: var(--gradient-pink);
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background: linear-gradient(90deg, var(--gradient-purple), var(--gradient-pink));
+  transition: width 0.3s ease;
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+/* Modern Tables */
+table {
+  border-radius: var(--ifm-border-radius);
+  overflow: hidden;
+  box-shadow: var(--ifm-elevation-low);
+}
+
+th {
+  background: linear-gradient(135deg, var(--gradient-purple), var(--gradient-indigo));
+  color: white !important;
+  font-weight: 600;
+  padding: 0.75rem 1rem !important;
+}
+
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Modern Admonitions */
+.admonition {
+  border: none;
+  border-radius: var(--ifm-border-radius);
+  box-shadow: var(--ifm-elevation-low);
+  border-left: 4px solid var(--gradient-purple);
+  overflow: hidden;
+}
+
+.admonition.tip {
+  border-left-color: var(--gradient-teal);
+}
+
+.admonition.caution {
+  border-left-color: var(--gradient-blue);
+}
+
+.admonition.note {
+  border-left-color: var(--gradient-indigo);
+}
+
+.admonition.warning {
+  border-left-color: var(--gradient-pink);
+}
+
+.admonition.danger {
+  border-left-color: #ef4444;
+}
+
+.admonition h5 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 var(--ifm-spacing-horizontal);
+  margin: 0 auto;
+}
+
+@media (min-width: 997px) {
+  .container {
+    max-width: var(--ifm-container-width-xl);
+    padding: 0 calc(var(--ifm-spacing-horizontal) * 2);
+  }
+}
+
+/* Modern Mobile Styling */
+@media (max-width: 768px) {
+  .navbar__logo img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .hero__subtitle {
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+
+  .padding-vert--xl {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  /* Ensure images don't overflow */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Fix table overflow */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-radius: var(--ifm-border-radius);
+  }
+
+  /* Modern button styling on mobile */
+  .button {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* ============================================
+   RTL (Right-to-Left) Support for Urdu
+   ============================================ */
+
+/* Global RTL Layout */
+html[dir="rtl"] {
+  text-align: right;
+  direction: rtl;
+}
+
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Navbar RTL */
+html[dir="rtl"] .navbar__items {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .navbar__item {
+  margin-left: 0;
+  margin-right: var(--ifm-navbar-item-padding-horizontal);
+}
+
+html[dir="rtl"] .navbar__logo {
+  margin-right: 0;
+  margin-left: 0.5rem;
+}
+
+/* Sidebar RTL */
+html[dir="rtl"] .theme-doc-sidebar-container {
+  border-right: none;
+  border-left: 1px solid var(--ifm-toc-border-color);
+}
+
+html[dir="rtl"] .menu__list-item-collapsible {
+  text-align: right;
+}
+
+html[dir="rtl"] .menu__caret::before {
+  transform: rotate(90deg);
+}
+
+html[dir="rtl"] .menu__list-item-collapsible--active .menu__caret::before {
+  transform: rotate(180deg);
+}
+
+/* Breadcrumbs RTL */
+html[dir="rtl"] .breadcrumbs__item:not(:last-child)::after {
+  content: "/";
+  margin: 0 0.5rem;
+  transform: scaleX(-1);
+}
+
+/* Content RTL */
+html[dir="rtl"] .markdown {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .markdown h1,
+html[dir="rtl"] .markdown h2,
+html[dir="rtl"] .markdown h3,
+html[dir="rtl"] .markdown h4,
+html[dir="rtl"] .markdown h5,
+html[dir="rtl"] .markdown h6 {
+  text-align: right;
+}
+
+html[dir="rtl"] .markdown p,
+html[dir="rtl"] .markdown li {
+  text-align: right;
+}
+
+/* Lists RTL */
+html[dir="rtl"] ul,
+html[dir="rtl"] ol {
+  padding-right: 2rem;
+  padding-left: 0;
+}
+
+html[dir="rtl"] .markdown ul,
+html[dir="rtl"] .markdown ol {
+  padding-right: 1.5rem;
+  padding-left: 0;
+}
+
+/* Admonitions RTL */
+html[dir="rtl"] .admonition {
+  border-left: none;
+  border-right: 4px solid var(--gradient-purple);
+}
+
+html[dir="rtl"] .admonition.tip {
+  border-right-color: var(--gradient-teal);
+}
+
+html[dir="rtl"] .admonition.caution {
+  border-right-color: var(--gradient-blue);
+}
+
+html[dir="rtl"] .admonition.note {
+  border-right-color: var(--gradient-indigo);
+}
+
+html[dir="rtl"] .admonition.warning {
+  border-right-color: var(--gradient-pink);
+}
+
+html[dir="rtl"] .admonition.danger {
+  border-right-color: #ef4444;
+}
+
+/* Code Blocks - Keep LTR for code */
+html[dir="rtl"] pre,
+html[dir="rtl"] code {
+  direction: ltr;
+  text-align: left;
+}
+
+html[dir="rtl"] .code-accent {
+  border-left: none;
+  border-right: 4px solid var(--gradient-purple);
+}
+
+/* Buttons RTL */
+html[dir="rtl"] .button {
+  text-align: center;
+}
+
+/* Tables RTL */
+html[dir="rtl"] table {
+  direction: rtl;
+}
+
+html[dir="rtl"] th,
+html[dir="rtl"] td {
+  text-align: right;
+}
+
+/* Footer RTL */
+html[dir="rtl"] .footer {
+  text-align: right;
+}
+
+html[dir="rtl"] .footer__links {
+  text-align: right;
+}
+
+/* TOC (Table of Contents) RTL */
+html[dir="rtl"] .table-of-contents {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .table-of-contents__link {
+  text-align: right;
+  padding-left: 0;
+  padding-right: 0.5rem;
+}
+
+/* Pagination RTL */
+html[dir="rtl"] .pagination-nav__item--prev,
+html[dir="rtl"] .pagination-nav__item--next {
+  text-align: right;
+}
+
+html[dir="rtl"] .pagination-nav__item--prev .pagination-nav__label::before {
+  content: "→";
+  margin-left: 0.5rem;
+  margin-right: 0;
+}
+
+html[dir="rtl"] .pagination-nav__item--next .pagination-nav__label::after {
+  content: "←";
+  margin-right: 0.5rem;
+  margin-left: 0;
+}
+
+/* Search RTL */
+html[dir="rtl"] .navbar__search-input {
+  text-align: right;
+  padding-right: 2.5rem;
+  padding-left: 1rem;
+}
+
+/* Tabs RTL */
+html[dir="rtl"] .tabs {
+  text-align: right;
+}
+
+html[dir="rtl"] .tabs__item {
+  text-align: center;
+}
+
+/* Dropdown RTL */
+html[dir="rtl"] .dropdown__menu {
+  right: auto;
+  left: 0;
+  text-align: right;
+}
+
+/* Mobile Menu RTL */
+html[dir="rtl"] .navbar-sidebar {
+  right: auto;
+  left: 0;
+}
+
+html[dir="rtl"] .navbar-sidebar__back {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* Ensure Urdu font rendering */
+html[dir="rtl"] {
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Alvi Nastaleeq', 'Nafees Web Naskh', Arial, sans-serif;
+}
+
+/* Fix any floating elements */
+html[dir="rtl"] .float-left {
+  float: right;
+}
+
+html[dir="rtl"] .float-right {
+  float: left;
+}
+
+/* Margin/Padding flips */
+html[dir="rtl"] .margin-left--sm {
+  margin-left: 0;
+  margin-right: var(--ifm-spacing-horizontal);
+}
+
+html[dir="rtl"] .margin-right--sm {
+  margin-right: 0;
+  margin-left: var(--ifm-spacing-horizontal);
+}
+
+/* Preserve LTR for technical content */
+html[dir="rtl"] .preserve-ltr {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Icons that should flip */
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Icons that should NOT flip */
+html[dir="rtl"] .rtl-no-flip {
+  transform: none;
+}
+
+/* Global RTL Layout */
+html[dir="rtl"] {
+  text-align: right;
+  direction: rtl;
+}
+
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Navbar RTL */
+html[dir="rtl"] .navbar__items {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .navbar__item {
+  margin-left: 0;
+  margin-right: var(--ifm-navbar-item-padding-horizontal);
+}
+
+html[dir="rtl"] .navbar__logo {
+  margin-right: 0;
+  margin-left: 0.5rem;
+}
+
+/* Sidebar RTL */
+html[dir="rtl"] .theme-doc-sidebar-container {
+  border-right: none;
+  border-left: 1px solid var(--ifm-toc-border-color);
+}
+
+html[dir="rtl"] .menu__list-item-collapsible {
+  text-align: right;
+}
+
+html[dir="rtl"] .menu__caret::before {
+  transform: rotate(90deg);
+}
+
+html[dir="rtl"] .menu__list-item-collapsible--active .menu__caret::before {
+  transform: rotate(180deg);
+}
+
+/* Breadcrumbs RTL */
+html[dir="rtl"] .breadcrumbs__item:not(:last-child)::after {
+  content: "/";
+  margin: 0 0.5rem;
+  transform: scaleX(-1);
+}
+
+/* Content RTL */
+html[dir="rtl"] .markdown {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .markdown h1,
+html[dir="rtl"] .markdown h2,
+html[dir="rtl"] .markdown h3,
+html[dir="rtl"] .markdown h4,
+html[dir="rtl"] .markdown h5,
+html[dir="rtl"] .markdown h6 {
+  text-align: right;
+}
+
+html[dir="rtl"] .markdown p,
+html[dir="rtl"] .markdown li {
+  text-align: right;
+}
+
+/* Lists RTL */
+html[dir="rtl"] ul,
+html[dir="rtl"] ol {
+  padding-right: 2rem;
+  padding-left: 0;
+}
+
+html[dir="rtl"] .markdown ul,
+html[dir="rtl"] .markdown ol {
+  padding-right: 1.5rem;
+  padding-left: 0;
+}
+
+/* Admonitions RTL */
+html[dir="rtl"] .admonition {
+  border-left: none;
+  border-right: 4px solid var(--neon-purple);
+}
+
+html[dir="rtl"] .admonition-tip {
+  border-right-color: var(--neon-green);
+}
+
+html[dir="rtl"] .admonition-warning {
+  border-right-color: var(--neon-pink);
+}
+
+html[dir="rtl"] .admonition-danger {
+  border-right-color: #ef4444;
+}
+
+/* Code Blocks - Keep LTR for code */
+html[dir="rtl"] pre,
+html[dir="rtl"] code {
+  direction: ltr;
+  text-align: left;
+}
+
+html[dir="rtl"] .code-accent {
+  border-left: none;
+  border-right: 4px solid var(--neon-purple);
+}
+
+/* Buttons RTL */
+html[dir="rtl"] .button {
+  text-align: center;
+}
+
+/* Tables RTL */
+html[dir="rtl"] table {
+  direction: rtl;
+}
+
+html[dir="rtl"] th,
+html[dir="rtl"] td {
+  text-align: right;
+}
+
+/* Footer RTL */
+html[dir="rtl"] .footer {
+  text-align: right;
+}
+
+html[dir="rtl"] .footer__links {
+  text-align: right;
+}
+
+/* TOC (Table of Contents) RTL */
+html[dir="rtl"] .table-of-contents {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .table-of-contents__link {
+  text-align: right;
+  padding-left: 0;
+  padding-right: 0.5rem;
+}
+
+/* Pagination RTL */
+html[dir="rtl"] .pagination-nav__item--prev,
+html[dir="rtl"] .pagination-nav__item--next {
+  text-align: right;
+}
+
+html[dir="rtl"] .pagination-nav__item--prev .pagination-nav__label::before {
+  content: "→";
+  margin-left: 0.5rem;
+  margin-right: 0;
+}
+
+html[dir="rtl"] .pagination-nav__item--next .pagination-nav__label::after {
+  content: "←";
+  margin-right: 0.5rem;
+  margin-left: 0;
+}
+
+/* Search RTL */
+html[dir="rtl"] .navbar__search-input {
+  text-align: right;
+  padding-right: 2.5rem;
+  padding-left: 1rem;
+}
+
+/* Tabs RTL */
+html[dir="rtl"] .tabs {
+  text-align: right;
+}
+
+html[dir="rtl"] .tabs__item {
+  text-align: center;
+}
+
+/* Dropdown RTL */
+html[dir="rtl"] .dropdown__menu {
+  right: auto;
+  left: 0;
+  text-align: right;
+}
+
+/* Mobile Menu RTL */
+html[dir="rtl"] .navbar-sidebar {
+  right: auto;
+  left: 0;
+}
+
+html[dir="rtl"] .navbar-sidebar__back {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* Ensure Urdu font rendering */
+html[dir="rtl"] {
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Alvi Nastaleeq', 'Nafees Web Naskh', Arial, sans-serif;
+}
+
+/* Fix any floating elements */
+html[dir="rtl"] .float-left {
+  float: right;
+}
+
+html[dir="rtl"] .float-right {
+  float: left;
+}
+
+/* Margin/Padding flips */
+html[dir="rtl"] .margin-left--sm {
+  margin-left: 0;
+  margin-right: var(--ifm-spacing-horizontal);
+}
+
+html[dir="rtl"] .margin-right--sm {
+  margin-right: 0;
+  margin-left: var(--ifm-spacing-horizontal);
+}
+
+/* Preserve LTR for technical content */
+html[dir="rtl"] .preserve-ltr {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Icons that should flip */
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Icons that should NOT flip */
+html[dir="rtl"] .rtl-no-flip {
+  transform: none;
+}
