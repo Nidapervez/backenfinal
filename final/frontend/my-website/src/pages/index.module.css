@@ -1,0 +1,194 @@
+/**
+ * CSS files with the .module.css suffix will be treated as CSS modules
+ * and scoped locally.
+ */
+
+.heroBanner {
+  padding: 6rem 0 4rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+}
+
+.heroContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 2rem;
+}
+
+.heroText {
+  flex: 1;
+  text-align: left;
+  z-index: 1;
+}
+
+.heroTextContainer {
+  max-width: 600px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 24px;
+  background: linear-gradient(90deg, #9333ea, #ec4899);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.heroImageContainer {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  z-index: 1;
+}
+
+.heroImageWrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 24px;
+  background: rgba(147, 51, 234, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(147, 51, 234, 0.2);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+
+.modernRobot3D {
+  max-width: 100%;
+  width: 380px;
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  transform: rotateY(-8deg) rotateX(3deg);
+  box-shadow:
+    0 25px 50px rgba(0,0,0,0.3),
+    0 0 40px rgba(168, 85, 247, 0.2); /* Modern purple glow */
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: float 6s ease-in-out infinite;
+  border: 1px solid rgba(147, 51, 234, 0.3);
+}
+
+.modernRobot3D:hover {
+  transform: rotateY(0deg) rotateX(0deg) scale(1.05);
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.4),
+    0 0 60px rgba(147, 51, 234, 0.4);
+}
+
+@keyframes float {
+  0% { transform: rotateY(-8deg) rotateX(3deg) translateY(0px); }
+  50% { transform: rotateY(-8deg) rotateX(3deg) translateY(-15px); }
+  100% { transform: rotateY(-8deg) rotateX(3deg) translateY(0px); }
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.button--outline {
+  background-color: transparent !important;
+  border: 2px solid var(--ifm-color-primary) !important;
+  color: var(--ifm-color-primary) !important;
+  transition: all 0.3s ease;
+}
+
+.button--outline:hover {
+  background-color: var(--ifm-color-primary) !important;
+  color: white !important;
+}
+
+@media screen and (max-width: 1024px) {
+  .heroContent {
+    gap: 2rem;
+    padding: 0 1.5rem;
+  }
+
+  .modernRobot3D {
+    width: 320px;
+  }
+}
+
+@media screen and (max-width: 996px) {
+  .heroBanner {
+    padding: 4rem 1rem 2rem 1rem;
+  }
+
+  .heroContent {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .heroText {
+    width: 100%;
+    text-align: center;
+  }
+
+  .heroTextContainer {
+    max-width: 100%;
+  }
+
+  .heroImageContainer {
+    order: -1;
+    perspective: none;
+  }
+
+  .heroImageWrapper {
+    padding: 1.5rem;
+  }
+
+  .modernRobot3D {
+    width: 280px;
+    transform: none;
+    animation: floatMobile 4s ease-in-out infinite;
+  }
+
+  .buttonGroup {
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .button--outline {
+    width: 100% !important;
+  }
+
+  .button--primary {
+    width: 100% !important;
+  }
+
+  @keyframes floatMobile {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .heroContent {
+    gap: 1.5rem;
+  }
+
+  .modernRobot3D {
+    width: 240px;
+  }
+}
